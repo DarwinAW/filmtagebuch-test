@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob:; manifest-src 'self'; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#EFE5D5">
+<meta name="robots" content="noindex">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-title" content="Film TEST">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Film TEST</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/themes.css">
+<link rel="stylesheet" href="css/app.css">
+<script src="js/version.js"></script>
+<script src="js/theme.js"></script>
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<div id="home">
+  <header class="top"><span class="kicker" data-t="kicker"></span><div><h1>Film TEST</h1><button type="button" class="corner" id="lens" data-al="searchLabel" aria-expanded="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button><button type="button" class="corner" id="share" data-act="poster" data-al="shareImage" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M7.5 7.5L12 3l4.5 4.5M7 11H4.5v9.5h15V11H17"/></svg></button></div></header>
+  <main>
+    <div id="banners"></div>
+    <p class="empty" id="loading" data-t="loading"></p>
+    <section id="v-lists">
+      <div class="card" id="welcome" hidden></div>
+      <div id="listWrap" hidden>
+        <div class="search" id="searchBar" hidden><input class="txt" id="q" type="text" inputmode="search" enterkeyhint="search" data-ph="searchPh" data-al="searchLabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><button type="button" id="qClear" data-al="clear">✕</button></div>
+        <div class="ctl" id="listCtl"></div>
+        <div id="listBody"></div>
+      </div>
+    </section>
+    <section id="v-review" hidden><div class="ctl" id="revCtl"></div><div id="revBody"></div></section>
+    <section id="v-more" hidden><div id="moreBody"></div></section>
+  </main>
+  <button type="button" id="fab" data-act="add" data-al="addFilmLong"><b aria-hidden="true">+</b><span data-t="addFilm"></span></button>
+  <nav id="tabs">
+    <button type="button" data-act="tab" data-v="lists"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span data-t="tabLists"></span></button>
+    <button type="button" data-act="tab" data-v="review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM8 16v-4M12 16V8M16 16v-6"/></svg><span data-t="tabReview"></span></button>
+    <button type="button" data-act="tab" data-v="more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg><span data-t="tabMore"></span></button>
+  </nav>
+</div>
+<input type="file" id="file" hidden>
+<div id="toast" role="status" hidden><span id="toastMsg"></span><button type="button" id="toastBtn" data-t="undo"></button></div>
+
+<div id="mapWrap" class="layer" role="dialog" aria-modal="true" aria-labelledby="mapTitle" hidden>
+  <div class="maphead">
+    <div class="maptitle"><div><span class="kicker2" data-t="map"></span><h2 id="mapTitle"></h2></div><button type="button" class="btn" data-act="mapclose" data-t="close"></button></div>
+    <div class="ctl" id="mapNav"></div>
+  </div>
+  <div class="mapbox" id="mapBox">
+    <canvas id="mapCv"></canvas>
+    <div id="mapPins"></div>
+    <div id="mapScale" class="mapui"></div>
+    <div class="mapui maplegend"><i></i><i></i><span data-t="pinSize"></span></div>
+    <div class="mapui mapzoom"><button type="button" data-act="mapin" data-al="zoomIn">+</button><button type="button" data-act="mapout" data-al="zoomOut">−</button></div>
+    <div id="mapPick" class="mapui mappick" hidden></div>
+    <div id="mapPanel" class="mapui mappanel" hidden></div>
+  </div>
+  <div class="mapfoot" id="mapFoot"></div>
+</div>
+
+<section id="dialog" class="layer" role="dialog" aria-modal="true" aria-labelledby="dHead" hidden>
+  <div class="bar"><button type="button" class="btn quiet" id="dBack"></button><button type="button" class="btn primary" id="dMain"></button></div>
+  <div class="scroll" id="dScroll"><h2 class="big" id="dHead"></h2><div id="dBody"></div></div>
+  <p class="msg" id="dMsg" role="alert" hidden></p>
+</section>
+
+<section id="sheet" class="layer" role="dialog" aria-modal="true" data-al="addFilmLong" hidden>
+  <div class="bar">
+    <button type="button" class="btn quiet" id="fCancel" data-t="cancel"></button>
+    <button type="button" class="btn primary" id="fSave" data-t="save"></button>
+  </div>
+  <div class="scroll" id="sheetScroll">
+    <label class="big" for="fTitle" id="fHead"></label>
+    <input class="txt title" id="fTitle" type="text" data-ph="fTitlePh" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="done">
+    <div class="sug" id="fSug"></div>
+    <div class="row two">
+      <span id="lNew"><span data-t="fNew"></span><small id="fNewHint"></small></span>
+      <div class="yn" role="group" aria-labelledby="lNew">
+        <button type="button" id="fYes" aria-pressed="false" data-t="yes"></button><button type="button" id="fNo" aria-pressed="false" data-t="no"></button>
+      </div>
+    </div>
+    <div class="row two">
+      <label for="fDate"><span data-t="fDate"></span><small id="fDateHint" data-t="fDateHint"></small></label>
+      <div class="datebox"><input class="txt date" id="fDate" type="date" required><button type="button" class="btn" id="fDay" data-t="addDay" hidden></button></div>
+    </div>
+    <button type="button" class="row switch" id="fCinema" role="switch" aria-checked="false"><span data-t="fCinema"></span><i aria-hidden="true"></i></button>
+    <div id="fCinemaBox" hidden>
+      <h3 data-t="venue"></h3>
+      <div class="grid" id="fVenues"></div>
+      <button type="button" class="chip wide" id="fMoreVenues"></button>
+      <h3 data-t="company"></h3>
+      <div class="grid" id="fPeople"></div>
+      <button type="button" class="chip wide" id="fMorePeople"></button>
+      <p class="muted" id="fWith"></p>
+    </div>
+    <button type="button" class="btn danger block" id="fDelete" data-t="del" hidden></button>
+  </div>
+  <p class="msg" id="fMsg" role="alert" hidden></p>
+</section>
+
+<section id="picker" class="layer" role="dialog" aria-modal="true" aria-labelledby="pHead" hidden>
+  <div class="bar">
+    <button type="button" class="btn quiet" id="pBack" data-t="back"></button>
+    <button type="button" class="btn primary" id="pDone"></button>
+  </div>
+  <div class="scroll" id="pickScroll">
+    <h2 class="big" id="pHead"></h2>
+    <div id="pListView">
+      <input class="txt" id="pQ" type="text" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="search">
+      <div id="pList"></div>
+    </div>
+    <div id="pForm" hidden>
+      <label class="lab" for="pName" data-t="name"></label><input class="txt" id="pName" type="text" autocomplete="off" autocapitalize="words" spellcheck="false">
+      <label class="lab" for="pCity" data-t="city"></label><input class="txt" id="pCity" type="text" autocomplete="off" autocapitalize="words" spellcheck="false">
+      <label class="lab" for="pCountry" data-t="country"></label><select class="txt" id="pCountry"></select>
+    </div>
+  </div>
+  <p class="msg" id="pMsg" role="alert" hidden></p>
+</section>
+</body>
+</html>

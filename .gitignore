@@ -1,0 +1,12 @@
+# Persönliche Daten dürfen nie in dieses öffentliche Repository.
+*.json
+!package.json
+*sicherung*
+*backup*
+*.pdf
+*.csv
+*.xlsx
+*.zip
+node_modules/
+__pycache__/
+/tmp/
